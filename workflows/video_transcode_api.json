@@ -1,0 +1,33 @@
+{
+  "1": {
+    "class_type": "LoadVideoFromURLCached_ZHO",
+    "inputs": {
+      "url": "",
+      "filename_prefix": "vid",
+      "frame_limit": 1,
+      "force_format": "mp4",
+      "force_rate": 0,
+      "custom_width": 0,
+      "custom_height": 0,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "format": "None"
+    }
+  },
+  "2": {
+    "class_type": "VideoTranscodeH264",
+    "inputs": {
+      "video_path": ["1", 0],
+      "encrypt": false,
+      "key": "",
+      "video_bitrate_kbps": 2500,
+      "max_bitrate_kbps": 3000,
+      "audio_bitrate_kbps": 128,
+      "codec": "h264",
+      "speed": "balanced",
+      "algorithm": "AES-GCM",
+      "filename_prefix": "VideoTranscode",
+      "subfolder": ""
+    }
+  }
+}
