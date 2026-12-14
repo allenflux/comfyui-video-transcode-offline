@@ -1,25 +1,20 @@
-# video transcode
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Video Transcode · 用显卡按目标码率转码本地视频"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 通过 FFmpeg 和 NVIDIA NVENC 将本地视频转为 H.264 或 H.265 编码的 MP4，可调整码率并选择加密输出。转码直接处理文件，适合放在成片交付环节。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["指定本地视频路径"] --> B["选择编码格式"] --> C["调整目标码率"] --> D["硬件转码生成成片"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![指定本地视频路径 → 选择编码格式 → 调整目标码率 → 硬件转码生成成片](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.3**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-video-transcode-offline@1.0.3 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-video-transcode-offline@1.0.3 --mode local --no-deps 
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -43,17 +38,7 @@ comfy node install comfyui-video-transcode-offline@1.0.3 --mode local --no-deps 
 
 工作流标识 `VideoTranscodeH264`　·　菜单 `VideoTranscode`
 
-```mermaid
-flowchart LR
-    N["视频转码 H.264 / H.265 NVENC 可加密"]
-    A["video_path · STRING<br/>encrypt · BOOLEAN<br/>key · STRING<br/>video_bitrate_kbps · INT<br/>另有 2 项"] -->|必填| N
-    B["codec · COMBO<br/>speed · COMBO<br/>algorithm · COMBO<br/>filename_prefix · STRING<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["output_path · STRING<br/>result_json · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![视频转码 H.264 / H.265（NVENC，可加密） · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -72,6 +57,10 @@ flowchart LR
 | 输出 2 | `result_json` | `STRING` | 文本 |
 
 可作为工作流执行终点。
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
