@@ -1,40 +1,74 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Video Transcode · 用显卡按目标码率转码本地视频"></h1>
+# Video Transcode
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-通过 FFmpeg 和 NVIDIA NVENC 将本地视频转为 H.264 或 H.265 编码的 MP4，可调整码率并选择加密输出。转码直接处理文件，适合放在成片交付环节。
+## 简介
 
-## 使用示例
+把 ComfyUI 中生成的本地视频转成适合交付的 MP4 文件。
 
-![指定本地视频路径 → 选择编码格式 → 调整目标码率 → 硬件转码生成成片](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 用 NVENC 将视频编码为 H.264 或 H.265 格式的 MP4
+- 独立设置目标码率、峰值码率和音频码率
+- 可选加密输出文件
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [视频转码 H.264 / H.265（NVENC，可加密）](#node-1) · `codec`  
+  `h264` · `h265`
+- [视频转码 H.264 / H.265（NVENC，可加密）](#node-1) · `algorithm`  
+  `AES-GCM` · `AES-CBC`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看参数与接线图](#ports)
+
+## 示例
+
+<details>
+<summary>按目标码率转码视频</summary>
+
+相关节点　[视频转码 H.264 / H.265（NVENC，可加密）](#node-1)
+
+![按目标码率转码视频](docs-cn/art/workflow.svg)
+
+![视频转码 H.264 / H.265（NVENC，可加密） 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [视频转码 H.264 / H.265（NVENC，可加密）](#node-1)。
+
+将本地视频转为适合交付的 MP4 文件，分别设置视频目标码率、峰值码率和音频码率。硬件编码完成后，可按需要加密输出文件。
+
+[通过 API 将视频转码为 H.264 · JSON](workflows/video_transcode_api.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.3**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-video-transcode-offline@1.0.3 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **视频转码 H.264 / H.265（NVENC，可加密）**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `视频转码 H.264 / H.265（NVENC，可加密）`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [视频转码 H.264 / H.265（NVENC，可加密）](#node-1) | `VideoTranscodeH264` | 6 / 5 | `STRING` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### 视频转码 H.264 / H.265（NVENC，可加密）
+<details>
+<summary>视频转码 H.264 / H.265（NVENC，可加密）</summary>
 
 工作流标识 `VideoTranscodeH264`　·　菜单 `VideoTranscode`
 
@@ -58,13 +92,13 @@ comfy node install comfyui-video-transcode-offline@1.0.3 --mode local --no-deps 
 
 可作为工作流执行终点。
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
